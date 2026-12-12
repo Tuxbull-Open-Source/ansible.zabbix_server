@@ -4,6 +4,7 @@ _zabbix_integration_supported_distribution: Rocky
 _zabbix_integration_supported_major: "10"
 _zabbix_integration_prerequisite_packages:
   - nginx
+  - openssl
   - php
   - php-fpm
   - python3-libsemanage
