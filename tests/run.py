@@ -134,6 +134,9 @@ def contracts() -> None:
     require("zabbix_integration_zabbix_version: \"8.0\"" in defaults, "Zabbix version drift")
     require("zabbix_integration_postgresql_version: \"16\"" in defaults, "PostgreSQL version drift")
     require("connection: local" in text("tests/test.yml"), "test is not localhost/local")
+    role_vars = text("vars/main.yml")
+    require(re.search(r"(?m)^  - openssl$", role_vars) is not None,
+            "OpenSSL is missing from HTTPS publication prerequisites")
     require("zabbix_integration_publish_listen_ipv4" in defaults and
             "zabbix_integration_publish_server_name" in defaults,
             "direct HTTPS publication inputs are missing")
